@@ -105,11 +105,13 @@ footer .brandmark{height:32px;width:calc(32px*597/104);filter:brightness(1.22) s
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:clamp(22px,4vw,34px)}
 .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(255,200,87,.9);flex:none}
 h1{
-  font-size:clamp(40px,11.2vw,112px); line-height:.96; letter-spacing:-0.045em; font-weight:800;
+  font-size:clamp(36px,11.2vw,112px); line-height:.96; letter-spacing:-0.045em; font-weight:800;
   text-wrap:balance;
 }
-h1 .gold{color:var(--gold);display:inline-block}
+h1 .gold{color:var(--gold)}
 .hero-line{display:block;opacity:1;transform:none;animation:none}
+#hero-headline .hero-line:nth-child(2){margin-top:.168em}
+#hero-headline .hero-line:nth-child(3){margin-top:-.038em;margin-left:.032em}
 .lede{margin-top:clamp(24px,4.6vw,34px);max-width:33em;font-size:clamp(16.5px,4.4vw,19.5px);line-height:1.62;color:var(--muted);letter-spacing:-0.006em}
 .lede b{color:var(--ink);font-weight:600}
 .cta{margin-top:clamp(30px,5.4vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
@@ -462,7 +464,6 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 46px;position:relati
     var email=document.getElementById("wl-e").value.trim();
     var consent=document.getElementById("wl-t").checked;
     var trap=document.getElementById("wl-x").value;
-    if(trap){ ok.style.display="block"; form.style.display="none"; return; }
     if(!name){ say("Please put your name.",true); document.getElementById("wl-n").focus(); return; }
     if(!mobile){ say("Add your mobile number.",true); document.getElementById("wl-m").focus(); return; }
     if(mobile && !looksLikeMobile(mobile)){ say("Please check the mobile number.",true); document.getElementById("wl-m").focus(); return; }
