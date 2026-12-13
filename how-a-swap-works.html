@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050D">
+<title>How a Swaapo swap works | Swap instead of buying in Kerala</title>
+<meta name="description" content="How swapping works on Swaapo: what you can swap in Kerala, how a match is made, and how to reach us.">
+<link rel="canonical" href="https://swaapo.com/how-a-swap-works.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Swaapo">
+<meta property="og:site_name" content="Swaapo">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="How a Swaapo swap works | Kerala beta">
+<meta property="og:description" content="How swapping works on Swaapo: what you can swap in Kerala, how a match is made, and how to reach us.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://swaapo.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swaapo, a swap app from Kerala">
+<meta property="og:url" content="https://swaapo.com/how-a-swap-works.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How a Swaapo swap works | Kerala beta">
+<meta name="twitter:description" content="How swapping works on Swaapo: what you can swap in Kerala, how a match is made, and how to reach us.">
+<meta name="twitter:image" content="https://swaapo.com/og.png">
+<meta name="twitter:image:alt" content="Swaapo, a swap app from Kerala">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#04050D; --ink:#EAF6FF; --muted:#94A2C0; --faint:#606C8C;
+  --gold:#FFC857; --teal:#3DF5FF; --plum:#8B5CF6; --rose:#FF4FD8;
+  --glass:rgba(110,170,255,.07); --line:rgba(120,200,255,.16);
+  --line-soft:rgba(120,200,255,.09);
+  --font:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --maxw:1060px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font);
+  font-size:16px; line-height:1.6; letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;display:block;border-radius:50%;opacity:.5}
+.aurora i:nth-child(1){width:62vw;height:62vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(139,92,246,.55),transparent 68%);animation:drift1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:54vw;height:54vw;right:-14vw;top:6vw;background:radial-gradient(circle,rgba(0,190,255,.42),transparent 68%);animation:drift2 32s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:44vw;height:44vw;left:22vw;top:56vw;background:radial-gradient(circle,rgba(255,79,216,.22),transparent 70%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(4vw,3vw,0) scale(1.12)}}
+@keyframes drift2{to{transform:translate3d(-5vw,4vw,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative;z-index:2}
+
+
+/* opening intro: the two halves of the mark swap places, then click back together */
+.intro{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);pointer-events:none}
+.intro.on{display:grid;place-items:center}
+.intro.out{animation:introOut .42s linear forwards}
+.intro-stage{position:relative;display:grid;place-items:center;width:min(74vw,360px);aspect-ratio:597/104}
+.intro-bloom{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.72);border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(120,170,255,.22) 0%,rgba(139,92,246,.11) 38%,rgba(4,5,13,0) 68%)}
+.intro-logo{position:relative;display:block;width:100%;height:100%;will-change:transform,opacity}
+.intro.on .intro-logo{animation:logoIn 3s cubic-bezier(.22,.68,.24,1) forwards}
+.intro.on .intro-bloom{animation:bloomIn 3s ease-out forwards}
+@keyframes logoIn{
+  0%{opacity:0;transform:translateY(9px) scale(.985)}
+  16%{opacity:1;transform:translateY(0) scale(1.006)}
+  30%,82%{opacity:1;transform:translateY(0) scale(1)}
+  94%,100%{opacity:0;transform:translateY(0) scale(1)}
+}
+@keyframes bloomIn{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(.95)}
+  34%{opacity:.45;transform:translate(-50%,-50%) scale(1.08)}
+  100%{opacity:.28;transform:translate(-50%,-50%) scale(1.12)}
+}
+@keyframes introOut{from{opacity:1}to{opacity:0}}
+.intro.on.still .intro-logo{animation:none;opacity:1;transform:none}
+.intro.on.still .intro-bloom{animation:none;opacity:.3;transform:translate(-50%,-50%) scale(1)}
+.intro-lt{position:absolute;left:50%;top:50%;width:43.4%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.intro-lt svg{position:absolute;inset:0;width:100%;height:100%}
+.intro.lt .intro-logo{animation:logoOut .22s linear forwards}
+.intro.lt .intro-lt{animation:ltIn .22s linear forwards}
+.intro.back .intro-logo{animation:logoBack .34s linear forwards}
+.intro.back .intro-lt{animation:ltOut .34s linear forwards}
+@keyframes logoOut{from{opacity:1}to{opacity:0}}
+@keyframes logoBack{from{opacity:0}to{opacity:1}}
+@keyframes ltIn{from{opacity:0}to{opacity:1}}
+@keyframes ltOut{from{opacity:1}to{opacity:0}}
+.intro.on.still{animation:introOutStill 1s linear forwards}
+@keyframes introOutStill{0%,72%{opacity:1}100%{opacity:0}}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);background:linear-gradient(180deg,rgba(4,5,13,.86),rgba(4,5,13,.55));border-bottom:1px solid var(--line-soft)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.wordmark{font-weight:800;font-size:21px;letter-spacing:-0.045em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+header .wordmark{color:#FFFFFF;filter:drop-shadow(0 0 6px rgba(255,255,255,.12))}
+
+.hright{display:flex;align-items:center;gap:16px}
+.place{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.brandmark{display:block;height:34px;width:calc(34px*597/104);flex:none;filter:brightness(1.22) saturate(1.12)}
+footer .brandmark{height:32px;width:calc(32px*597/104);filter:brightness(1.22) saturate(1.12)}
+.hcta{font-size:13.5px;font-weight:600;color:#1A1000;background:var(--gold);text-decoration:none;padding:9px 16px;border-radius:10px;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease}
+.hcta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,200,87,.22)}
+
+/* hero */
+.hero{padding:clamp(56px,11vw,104px) 0 clamp(48px,9vw,88px);position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:clamp(22px,4vw,34px)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(255,200,87,.9);flex:none}
+h1{
+  font-size:clamp(40px,11.2vw,112px); line-height:.96; letter-spacing:-0.045em; font-weight:800;
+  text-wrap:balance;
+}
+h1 .gold{color:var(--gold);display:inline-block}
+.lede{margin-top:clamp(24px,4.6vw,34px);max-width:33em;font-size:clamp(16.5px,4.4vw,19.5px);line-height:1.62;color:var(--muted);letter-spacing:-0.006em}
+.lede b{color:var(--ink);font-weight:600}
+.cta{margin-top:clamp(30px,5.4vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#1A1000;font-weight:700;font-size:16px;letter-spacing:-0.01em;text-decoration:none;padding:16px 28px;border-radius:13px;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;font-family:inherit}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(255,200,87,.24)}
+.btn:active{transform:translateY(0)}
+.quiet{color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .2s}
+.quiet:hover{border-color:var(--gold)}
+.sig{margin-top:clamp(40px,7vw,64px);font-size:14px;color:var(--faint);letter-spacing:-0.005em}
+
+/* sections */
+section{position:relative;z-index:2}
+.rule{height:1px;background:var(--line-soft);position:relative}
+.rule::before{content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.9}
+.block{padding:clamp(56px,9vw,96px) 0}
+#answers.block{padding:clamp(36px,6vw,64px) 0}
+#answers .qa{margin-top:clamp(16px,2.5vw,24px)}
+#answers .qa .row{padding:12px 0}
+#answers .qa h3{margin-bottom:3px}
+#answers .status-strip{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 10px;max-width:none}
+#answers .status-strip .srow{display:flex;align-items:center;gap:8px;padding:0;border:0}
+#answers .status-strip .srow:first-child{border:0}
+#answers .status-strip .srow p{font-size:12px;line-height:1.4}
+@media(max-width:600px){#answers .status-strip{display:grid;gap:6px}#answers .status-strip .srow{gap:9px}#answers .status-strip .srow p{font-size:13px}}
+.label{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:clamp(18px,3.4vw,26px)}
+h1,h2{font-size:clamp(28px,7.4vw,44px);line-height:1.08;letter-spacing:-0.035em;font-weight:700;max-width:20em;text-wrap:balance}
+.sub{margin-top:18px;max-width:34em;color:var(--muted);font-size:clamp(15.5px,4.2vw,17.5px);line-height:1.62}
+
+/* steps */
+.steps{margin-top:clamp(34px,6vw,52px);display:grid;gap:0}
+.step{display:grid;grid-template-columns:auto 1fr;gap:18px 22px;padding:26px 0;border-top:1px solid var(--line-soft)}
+.step:last-child{border-bottom:1px solid var(--line-soft)}
+.num{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.06em;padding-top:5px;font-variant-numeric:tabular-nums}
+.step h3{font-size:clamp(19px,4.8vw,23px);font-weight:700;letter-spacing:-0.025em;line-height:1.25}
+.step p{margin-top:9px;color:var(--muted);font-size:15.5px;line-height:1.62;max-width:44ch}
+
+/* honest note */
+.note{
+  margin-top:clamp(34px,5.4vw,44px);border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(160deg,rgba(110,170,255,.09),rgba(110,170,255,.03));
+  padding:clamp(22px,4.6vw,30px);max-width:52em;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
+}
+.note p{color:#C9D6EE;font-size:15.5px;line-height:1.66}
+.note p+p{margin-top:12px}
+.note strong{color:var(--ink);font-weight:600}
+
+/* swaps */
+.swaps{margin-top:clamp(30px,5vw,42px);border-top:1px solid var(--line-soft)}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid var(--line-soft)}
+.swap span{font-size:15.5px;letter-spacing:-0.012em;line-height:1.35}
+.swap .have{color:var(--ink);text-align:right}
+.swap .want{color:var(--muted)}
+.swap .arrow{color:var(--gold);display:flex;align-items:center;opacity:.9}
+.swap .arrow svg{width:22px;height:10px}
+.legend{margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;gap:10px;align-items:center}
+.legend em{font-style:normal;color:var(--muted)}
+
+/* status */
+.status{margin-top:clamp(30px,5vw,42px);display:grid;gap:0;max-width:44em}
+.srow{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.srow:first-child{border-top:1px solid var(--line-soft)}
+.stag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:6px;font-weight:600;white-space:nowrap;justify-self:start;margin-top:2px}
+.t-ok{color:#8CF5D6;background:rgba(61,245,208,.1);border:1px solid rgba(61,245,208,.22)}
+.t-beta{color:var(--gold);background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.22)}
+.t-no{color:var(--muted);background:rgba(148,162,192,.07);border:1px solid rgba(148,162,192,.16)}
+.srow p{font-size:15px;color:var(--muted);line-height:1.5}
+.qa{margin-top:clamp(26px,4vw,38px);max-width:44em;display:grid;gap:0}
+.qa .row{padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.qa .row:first-child{border-top:1px solid var(--line-soft)}
+.qa h3{font-size:clamp(16px,4.3vw,17.5px);font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+.qa p{font-size:15px;color:var(--muted);line-height:1.55;max-width:38em}
+.srow p b{color:var(--ink);font-weight:600}
+
+.legal-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:14px}.legal-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}.legal-links a:hover{color:var(--ink);border-color:var(--gold)}
+
+/* form */
+.formwrap{max-width:38em}
+form{margin-top:clamp(28px,5vw,38px)}
+.field{margin-bottom:16px}
+label{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+input[type=text],input[type=email],input[type=tel]{
+  width:100%;background:rgba(110,170,255,.06);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);font-family:inherit;font-size:16px;padding:15px 16px;transition:border-color .18s,background .18s,box-shadow .18s;
+  -webkit-appearance:none;appearance:none
+}
+input::placeholder{color:#5B6787}
+input:focus{outline:0;border-color:rgba(255,200,87,.6);background:rgba(110,170,255,.09);box-shadow:0 0 0 4px rgba(255,200,87,.09)}
+.check{display:flex;align-items:flex-start;gap:11px;margin:22px 0 24px;cursor:pointer;text-transform:none;letter-spacing:-0.005em;font-size:14.5px;color:var(--muted);line-height:1.5}
+.check input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:#FFC857}
+form .btn{width:100%;padding:17px 28px}
+.fine{margin-top:20px;font-size:12.8px;line-height:1.6;color:var(--faint);max-width:40em}
+.fine a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.msg{margin-top:18px;font-size:14.5px;line-height:1.55;display:none}
+.msg.show{display:block}
+.msg.err{color:#FFB4C2}
+.ok{display:none;padding:clamp(26px,5vw,34px);border:1px solid rgba(61,245,208,.24);border-radius:16px;background:rgba(61,245,208,.06)}
+.ok h3{font-size:22px;font-weight:700;letter-spacing:-0.025em}
+.ok p{margin-top:8px;color:var(--muted);font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+footer{border-top:1px solid var(--line-soft);padding:38px 0 46px;position:relative;z-index:2}
+.fbar{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.fbar .wordmark{font-size:17px}
+.fmeta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--faint)}
+.fmeta .kicker{margin-bottom:0}
+.fmeta a{color:var(--faint);text-decoration:none;border-bottom:1px solid transparent}
+.fmeta a:hover{color:var(--muted);border-color:var(--line)}
+
+@media (min-width:720px){
+  .wrap{padding:0 34px}
+  .hbar{height:72px}
+  .steps{grid-template-columns:1fr}
+  .step{grid-template-columns:64px 1fr;gap:24px;padding:32px 0}
+  .step p{font-size:16px}
+  .swap span{font-size:17px}
+  .status{grid-template-columns:1fr}
+}
+.how{display:grid}
+.note-m{display:block}
+.note-d{display:none}
+@media (min-width:900px){
+  .how{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);column-gap:clamp(40px,6vw,80px);align-items:start}
+  .how .steps{margin-top:0}
+  .how .note-d{display:block;margin-top:26px}
+  .how .note-m{display:none}
+}
+@media (min-width:900px){
+  .hero{padding-top:clamp(84px,10vw,128px)}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .steps{margin-top:0}
+  .note{margin-top:36px}
+  .swap{padding:19px 0}
+}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px}
+.legend .lg-note{color:var(--faint)}
+@media (max-width:899px){
+  .swap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .swap .have{text-align:left}
+  .swap .arrow{display:none}
+  .swap .want::before{content:"\2192\00a0";color:var(--gold)}
+}
+@media (min-width:900px){
+  form{margin-top:0}
+.fine{max-width:none}
+}
+@media (max-width:420px){
+  .hright .place{display:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://swaapo.com/#org","name":"Swaapo","url":"https://swaapo.com/","logo":{"@type":"ImageObject","url":"https://swaapo.com/og.png","width":1200,"height":630},"description":"Swaapo is a swap app from Kerala, India. People put up what they have stopped using and trade them item for item, with no money in between.","foundingLocation":{"@type":"Place","name":"Kerala, India"},"areaServed":{"@type":"State","name":"Kerala"}},{"@type":"WebSite","@id":"https://swaapo.com/#website","name":"Swaapo","url":"https://swaapo.com/","inLanguage":"en-IN","publisher":{"@id":"https://swaapo.com/#org"}},{"@type":"WebPage","@id":"https://swaapo.com/how-a-swap-works.html#webpage","url":"https://swaapo.com/how-a-swap-works.html","name":"How a Swaapo swap works | Swap instead of buying in Kerala","isPartOf":{"@id":"https://swaapo.com/#website"},"about":{"@id":"https://swaapo.com/#org"},"inLanguage":"en-IN","description":"How swapping works on Swaapo: what you can swap in Kerala, how a match is made, and how to reach us."},{"@type":"BreadcrumbList","@id":"https://swaapo.com/how-a-swap-works.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Swaapo","item":"https://swaapo.com/"},{"@type":"ListItem","position":2,"name":"How a swap works","item":"https://swaapo.com/how-a-swap-works.html"}]},{"@type":"FAQPage","@id":"https://swaapo.com/how-a-swap-works.html#faq","mainEntity":[{"@type":"Question","name":"What is Swaapo?","acceptedAnswer":{"@type":"Answer","text":"A Kerala swap app: trade something you no longer use for something you want. No money changes hands."}},{"@type":"Question","name":"How does a swap work?","acceptedAnswer":{"@type":"Answer","text":"List an item and match with someone who wants it and has what you want. Chat, meet and swap. Both of you must confirm the swap and review each other before either can start another."}},{"@type":"Question","name":"Where does it run?","acceptedAnswer":{"@type":"Answer","text":"In Kerala, starting with colleges. It is invite-only; join the waitlist to get in."}},{"@type":"Question","name":"What if nothing matches?","acceptedAnswer":{"@type":"Answer","text":"Your listing stays up. Matching is the hard part, and it is still being worked on."}}]}]}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs><symbol id="swaapo-logo" viewBox="296 892 597 104"><defs><clipPath id="a"><path d="M566 198h179v130H566Zm0 0"/></clipPath><clipPath id="b"><path d="M744.574 327.918s-105.27-61.715-170.504-99.961a15.9 15.9 0 0 1-7.3-17.879 15.9 15.9 0 0 1 15.34-11.73h98.062a38.998 38.998 0 0 0-6.313 60.945zm0 0" clip-rule="evenodd"/></clipPath><clipPath id="e"><path d="M444 198h179v130H444Zm0 0"/></clipPath><clipPath id="f"><path d="m444.559 198.348 170.5 99.96a15.89 15.89 0 0 1 7.3 17.876 15.895 15.895 0 0 1-15.34 11.734h-98.062a38.998 38.998 0 0 0 6.316-60.945zm0 0" clip-rule="evenodd"/></clipPath><clipPath id="h"><path d="M366 896h98v71h-98Zm0 0"/></clipPath><clipPath id="i"><path d="M463.898 966.852s-57.21-33.543-92.66-54.325a8.635 8.635 0 0 1-3.968-9.718 8.64 8.64 0 0 1 8.335-6.375h53.293a21.21 21.21 0 0 0-9.753 15.73 21.2 21.2 0 0 0 6.324 17.39zm0 0" clip-rule="evenodd"/></clipPath><clipPath id="k"><path d="M300 896h98v71h-98Zm0 0"/></clipPath><clipPath id="l"><path d="m300.848 896.434 92.664 54.324a8.645 8.645 0 0 1 3.968 9.719 8.64 8.64 0 0 1-8.34 6.375h-53.288a21.194 21.194 0 0 0 3.43-33.122zm0 0" clip-rule="evenodd"/></clipPath><linearGradient id="d" x1=".343" x2="1.012" y1="0" y2="0" gradientTransform="rotate(17.737 -482.67 1534.524)scale(314.99047)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6396ef"/><stop offset=".063" stop-color="#6590ee"/><stop offset=".125" stop-color="#6789ed"/><stop offset=".188" stop-color="#6983ed"/><stop offset=".25" stop-color="#6b7cec"/><stop offset=".313" stop-color="#6d76ec"/><stop offset=".375" stop-color="#6f6feb"/><stop offset=".438" stop-color="#7169eb"/><stop offset=".5" stop-color="#7362ea"/><stop offset=".563" stop-color="#755cea"/><stop offset=".625" stop-color="#7755e9"/><stop offset=".688" stop-color="#794fe9"/><stop offset=".75" stop-color="#7b49e8"/><stop offset=".813" stop-color="#7d42e8"/><stop offset=".875" stop-color="#7e3ce7"/><stop offset=".938" stop-color="#8035e6"/><stop offset="1" stop-color="#8230e6"/></linearGradient><linearGradient id="g" x1="-.021" x2=".648" y1="0" y2="0" gradientTransform="rotate(17.737 -482.67 1534.524)scale(314.99047)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#53cbf3"/><stop offset=".086" stop-color="#55c6f3"/><stop offset=".148" stop-color="#57bff2"/><stop offset=".211" stop-color="#59b9f1"/><stop offset=".273" stop-color="#5ab2f1"/><stop offset=".336" stop-color="#5cacf0"/><stop offset=".398" stop-color="#5ea5f0"/><stop offset=".461" stop-color="#609fef"/><stop offset=".523" stop-color="#6298ef"/><stop offset=".586" stop-color="#6492ee"/><stop offset=".648" stop-color="#668bee"/><stop offset=".711" stop-color="#6885ed"/><stop offset=".773" stop-color="#6a7eed"/><stop offset=".836" stop-color="#6c78ec"/><stop offset=".898" stop-color="#6e72eb"/><stop offset=".961" stop-color="#706beb"/><stop offset="1" stop-color="#7167eb"/></linearGradient><linearGradient id="j" x1=".343" x2="1.012" y1="0" y2="0" gradientTransform="rotate(17.737 -2759.788 1418.135)scale(171.18715)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6396ef"/><stop offset=".063" stop-color="#6590ee"/><stop offset=".125" stop-color="#6789ed"/><stop offset=".188" stop-color="#6983ed"/><stop offset=".25" stop-color="#6b7cec"/><stop offset=".313" stop-color="#6d76ec"/><stop offset=".375" stop-color="#6f6feb"/><stop offset=".438" stop-color="#7169eb"/><stop offset=".5" stop-color="#7362ea"/><stop offset=".563" stop-color="#755cea"/><stop offset=".625" stop-color="#7755e9"/><stop offset=".688" stop-color="#794fe9"/><stop offset=".75" stop-color="#7b49e8"/><stop offset=".813" stop-color="#7d42e8"/><stop offset=".875" stop-color="#7e3ce7"/><stop offset=".938" stop-color="#8035e6"/><stop offset="1" stop-color="#8230e6"/></linearGradient><linearGradient id="m" x1="-.021" x2=".648" y1="0" y2="0" gradientTransform="rotate(17.737 -2759.788 1418.135)scale(171.18715)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#53cbf3"/><stop offset=".086" stop-color="#55c6f3"/><stop offset=".148" stop-color="#57bff2"/><stop offset=".211" stop-color="#59b9f1"/><stop offset=".273" stop-color="#5ab2f1"/><stop offset=".336" stop-color="#5cacf0"/><stop offset=".398" stop-color="#5ea5f0"/><stop offset=".461" stop-color="#609fef"/><stop offset=".523" stop-color="#6298ef"/><stop offset=".586" stop-color="#6492ee"/><stop offset=".648" stop-color="#668bee"/><stop offset=".711" stop-color="#6885ed"/><stop offset=".773" stop-color="#6a7eed"/><stop offset=".836" stop-color="#6c78ec"/><stop offset=".898" stop-color="#6e72eb"/><stop offset=".961" stop-color="#706beb"/><stop offset="1" stop-color="#7167eb"/></linearGradient></defs><g clip-path="url(#a)"><g clip-path="url(#b)"><path fill="url(#d)" d="m581.566 146.21-54.273 169.68 200.602 64.165 54.277-169.68Zm0 0"/></g></g><g clip-path="url(#e)"><g clip-path="url(#f)"><path fill="url(#g)" d="m461.234 146.21-54.273 169.68 200.602 64.165 54.273-169.68Zm0 0"/></g></g><g clip-path="url(#h)"><g clip-path="url(#i)"><path fill="url(#j)" d="m375.313 868.098-29.497 92.218 109.02 34.871 29.496-92.214Zm0 0"/></g></g><g clip-path="url(#k)"><g clip-path="url(#l)"><path fill="url(#m)" d="m309.914 868.098-29.496 92.218 109.02 34.871 29.496-92.214Zm0 0"/></g></g><path fill="#fff" d="M451.71 417.05c0-16.019-13.784-20.218-27.308-20.218-13.39 0-26.39 7.48-26.39 20.219 0 25.203 41.62 15.883 41.62 28.75 0 5.515-7.35 8.535-14.706 8.535-7.352 0-14.832-3.152-14.832-10.504h-13.395c0 15.492 14.051 22.977 28.098 22.977 14.18 0 28.36-7.485 28.36-21.008 0-25.735-41.622-15.36-41.622-29.016 0-4.726 6.828-7.746 13.39-7.746 6.829 0 13.391 1.84 13.391 8.012Zm29.278 48.442 12.996-45.293 11.422 45.293h13.39l17.595-67.48h-13.524l-10.894 47.394-11.817-47.394h-12.472l-11.95 47.656-10.894-47.656h-13.524l17.594 67.48Zm101.09 0h11.95v-25.597H583.39c-1.047 9.582-13.258 14.832-21.004 14.832-5.254 0-13.918-2.625-13.918-9.715 0-6.168 6.695-9.188 11.816-9.188h8.926c10.898 0 26.652-4.465 26.652-18.25 0-13.918-14.18-20.875-28.355-20.875-14.969 0-30.067 7.613-30.067 23.367h13.524c0-7.48 8.797-11.027 17.066-11.027 7.223 0 13.918 2.758 13.918 7.879 0 6.039-9.715 8.402-14.441 8.402h-6.696c-14.05 0-25.996 7.485-25.996 21.137 0 12.078 10.504 20.352 24.29 20.352 9.582 0 16.804-3.547 21.66-8.403Zm63.282 0h11.949v-25.597h-10.637c-1.05 9.582-13.258 14.832-21.004 14.832-5.254 0-13.918-2.625-13.918-9.715 0-6.168 6.695-9.188 11.816-9.188h8.926c10.899 0 26.653-4.465 26.653-18.25 0-13.918-14.18-20.875-28.356-20.875-14.969 0-30.066 7.613-30.066 23.367h13.523c0-7.48 8.797-11.027 17.067-11.027 7.218 0 13.917 2.758 13.917 7.879 0 6.039-9.714 8.402-14.44 8.402h-6.7c-14.047 0-25.992 7.485-25.992 21.137 0 12.078 10.5 20.352 24.285 20.352 9.586 0 16.804-3.547 21.664-8.403Zm51.597-68.792c-6.957 0-13.918 3.28-19.168 8.402l-1.312-7.09h-12.211v94.004h13.523v-33.61c4.856 5.117 11.55 8.403 19.168 8.403 18.25 0 28.883-15.493 28.883-29.016v-12.078c0-13.524-10.633-29.016-28.883-29.016m15.36 41.093c0 7.484-5.907 16.543-17.329 16.543-10.242 0-17.199-9.059-17.199-16.543v-12.867c0-7.485 6.957-15.887 17.2-15.887 11.421 0 17.327 9.191 17.327 16.676Zm53.171 28.751c18.25 0 28.883-15.227 28.883-28.75v-12.078c0-13.524-11.422-29.016-29.672-29.016h-4.855c-18.25 0-29.672 15.492-29.672 29.016v12.078c0 13.523 10.633 28.75 28.883 28.75Zm-21.793-40.828c0-10.504 8.535-16.676 18.512-16.676 9.32 0 18.64 5.516 18.64 16.676v12.078c0 10.894-9.32 16.543-18.64 16.543s-18.512-5.649-18.512-16.543ZM546.59 916.785c0-16.02-13.785-20.219-27.309-20.219-13.39 0-26.386 7.485-26.386 20.22 0 25.206 41.617 15.886 41.617 28.75 0 5.515-7.352 8.534-14.703 8.534-7.352 0-14.836-3.152-14.836-10.504h-13.391c0 15.493 14.047 22.977 28.094 22.977 14.18 0 28.36-7.484 28.36-21.008 0-25.73-41.622-15.36-41.622-29.012 0-4.726 6.828-7.746 13.395-7.746 6.824 0 13.39 1.836 13.39 8.008Zm29.277 48.445 12.996-45.296 11.422 45.296h13.395l17.59-67.484h-13.52l-10.898 47.399-11.817-47.399h-12.472l-11.946 47.66-10.898-47.66h-13.524l17.594 67.484Zm101.093 0h11.946v-25.6h-10.633c-1.05 9.582-13.261 14.836-21.007 14.836-5.25 0-13.918-2.625-13.918-9.715 0-6.172 6.699-9.191 11.816-9.191h8.93c10.894 0 26.648-4.465 26.648-18.25 0-13.914-14.176-20.875-28.355-20.875-14.969 0-30.067 7.617-30.067 23.37h13.524c0-7.484 8.797-11.027 17.066-11.027 7.223 0 13.918 2.754 13.918 7.875 0 6.04-9.715 8.403-14.441 8.403h-6.696c-14.05 0-25.996 7.484-25.996 21.14 0 12.078 10.504 20.348 24.29 20.348 9.581 0 16.804-3.547 21.663-8.402Zm63.278 0h11.95v-25.6H741.55c-1.047 9.582-13.258 14.836-21.004 14.836-5.25 0-13.918-2.625-13.918-9.715 0-6.172 6.695-9.191 11.816-9.191h8.93c10.895 0 26.648-4.465 26.648-18.25 0-13.914-14.175-20.875-28.355-20.875-14.969 0-30.066 7.617-30.066 23.37h13.523c0-7.484 8.797-11.027 17.066-11.027 7.223 0 13.918 2.754 13.918 7.875 0 6.04-9.714 8.403-14.441 8.403h-6.695c-14.051 0-25.996 7.484-25.996 21.14 0 12.078 10.503 20.348 24.289 20.348 9.582 0 16.804-3.547 21.66-8.402Zm51.598-68.796c-6.957 0-13.914 3.285-19.168 8.402l-1.313-7.09h-12.21v94.004h13.523v-33.61c4.86 5.122 11.555 8.403 19.168 8.403 18.25 0 28.883-15.492 28.883-29.016V925.45c0-13.523-10.633-29.015-28.883-29.015m15.36 41.093c0 7.485-5.907 16.543-17.329 16.543-10.242 0-17.199-9.058-17.199-16.543V924.66c0-7.48 6.957-15.883 17.2-15.883 11.421 0 17.327 9.188 17.327 16.672Zm53.171 28.753c18.25 0 28.883-15.23 28.883-28.754V925.45c0-13.523-11.418-29.015-29.668-29.015h-4.86c-18.25 0-29.671 15.492-29.671 29.015v12.078c0 13.524 10.636 28.754 28.883 28.754Zm-21.793-40.832c0-10.504 8.535-16.672 18.512-16.672 9.32 0 18.644 5.512 18.644 16.672v12.078c0 10.899-9.324 16.543-18.644 16.543s-18.512-5.644-18.512-16.543Zm0 0"/></symbol></defs></svg>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+
+<header>
+  <div class="wrap hbar">
+    <a class="wordmark" href="/" aria-label="Swaapo">
+      <svg class="brandmark" aria-hidden="true"><use href="#swaapo-logo"/></svg>
+    </a>
+    <div class="hright">
+      <a class="hcta" href="/">Home</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="block" id="answers">
+    <div class="wrap">
+      <p class="label">In plain words</p>
+      <h1>Swaps, and where we are.</h1>
+      <div class="qa">
+        <div class="row"><h3>What is Swaapo?</h3><p>A Kerala swap app: trade something you no longer use for something you want. No money changes hands.</p></div>
+        <div class="row"><h3>How does a swap work?</h3><p>List an item and match with someone who wants it and has what you want. Chat, meet and swap. Both of you must confirm the swap and review each other before either can start another.</p></div>
+        <div class="row"><h3>Where does it run?</h3><p>In Kerala, starting with colleges. It is invite-only; join the waitlist to get in.</p></div>
+        
+        <div class="row"><h3>What if nothing matches?</h3><p>Your listing stays up. Matching is the hard part, and it is still being worked on.</p></div>
+      </div>
+      <nav class="legal-links" aria-label="Legal information"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></nav>
+      <div class="status status-strip" aria-label="Opening status">
+        <div class="srow"><span class="stag t-ok">Working</span><p>On phones: listing, matching, chat after a match, and rating after a swap.</p></div>
+        <div class="srow"><span class="stag t-beta">Opening</span><p>Invite-only in Kerala; email and password sign-in. Things may break; fixes come as they do.</p></div>
+        <div class="srow"><span class="stag t-no">Not yet</span><p>Phone and Google sign-in; public launch.</p></div>
+      </div>
+    </div>
+  </section>
+<section class="block contact-block" id="contact">
+    <div class="wrap"><p class="sub">Contact: <a href="mailto:info@swaapo.com">info@swaapo.com</a></p></div>
+  </section>
+</main>
+</body>
+</html>
