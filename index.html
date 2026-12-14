@@ -395,7 +395,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 46px;position:relati
       <div>
       <p class="label">Early access</p>
       <h2>Get in early.</h2>
-      <p class="sub">Your name and mobile number, and your email if you have one. We will message you when Swaapo opens to more people in Kerala. Nothing else.</p>
+      <p class="sub">Your name, mobile number and email. We will message you when Swaapo opens to more people in Kerala, and send you one welcome mail now. Nothing else.</p>
       </div>
       <div>
       <form id="wl" novalidate>
@@ -408,8 +408,8 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 46px;position:relati
           <input id="wl-m" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210" required>
         </div>
         <div class="field">
-          <label for="wl-e">Email address <span class="opt">(optional)</span></label>
-          <input id="wl-e" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com">
+          <label for="wl-e">Email address</label>
+          <input id="wl-e" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required>
         </div>
         <div class="hp" aria-hidden="true"><label for="wl-x">Leave this empty</label><input id="wl-x" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="check" for="wl-t">
@@ -466,6 +466,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 46px;position:relati
     var trap=document.getElementById("wl-x").value;
     if(!name){ say("Please put your name.",true); document.getElementById("wl-n").focus(); return; }
     if(!mobile){ say("Add your mobile number.",true); document.getElementById("wl-m").focus(); return; }
+    if(!email){ say("We need your email address to send you the welcome mail.",true); document.getElementById("wl-e").focus(); return; }
     if(mobile && !looksLikeMobile(mobile)){ say("Please check the mobile number.",true); document.getElementById("wl-m").focus(); return; }
     if(email && !looksLikeEmail(email)){ say("Please check the email address.",true); document.getElementById("wl-e").focus(); return; }
     if(!consent){ say("Please tick the box so we can message you.",true); return; }
@@ -473,7 +474,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 46px;position:relati
     fetch(WL_URL,{
       method:"POST",
       headers:{"apikey":WL_KEY,"Authorization":"Bearer "+WL_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify({name:name,mobile:mobile,email:email,contact:email||mobile})
+      body:JSON.stringify({name:name,mobile:mobile,email:email,contact:email})
     }).then(function(res){
       if(res.ok||res.status===201){
         form.style.display="none"; ok.style.display="block";
