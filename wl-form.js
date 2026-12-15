@@ -147,6 +147,7 @@
        if(trap.value){ say("That did not go through. Please try again.",true); return; }
       if(trap.value){ return; }
       if(!name){ say("Please put your name.",true); nm.focus(); return; }
+       if(name.length<2){ say("Please put your full name.",true); nm.focus(); return; }
       if(!num.value.trim()){ say("Add your mobile number.",true); num.focus(); return; }
       if(!email){ say("We need your email address to send you the welcome mail.",true); em.focus(); return; }
       if(!looksLikeEmail(email)){ say("Please check the email address.",true); em.focus(); return; }
