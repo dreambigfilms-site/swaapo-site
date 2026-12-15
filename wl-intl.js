@@ -57,6 +57,7 @@
         hintc=document.getElementById("wl-mh"),
         ok=document.getElementById("wl-ok");
     if(!msg||!go||!num||!selc||!hintc){ return; }
+     trap.setAttribute("name","wl_q9"); trap.setAttribute("autocomplete","off"); trap.value="";
 
     var P=null, loading=null;
     function loadLib(){
@@ -140,6 +141,7 @@
 
     function checkAndSend(){
       var name=nm.value.trim(), email=em.value.trim();
+       if(trap.value){ say("That did not go through. Please try again.",true); return; }
       if(trap.value){ return; }
       if(!name){ say("Please put your name.",true); nm.focus(); return; }
       if(!num.value.trim()){ say("Add your mobile number.",true); num.focus(); return; }
