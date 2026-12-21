@@ -26,6 +26,11 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.16;letter-spacing:-.035em;margin
 .legal p{margin:0 0 14px}.legal a{color:var(--gold);overflow-wrap:anywhere}
 .legal .muted{font-size:13px;color:var(--faint);margin-top:28px;border-top:1px solid var(--line-soft);padding-top:14px}
 @media(min-width:720px){.wrap{padding:0 34px}.hbar{height:72px}main{padding-top:52px}}
+.legal ul{margin:0 0 16px;padding-left:20px}
+.legal li{margin:0 0 7px}
+.legal li:last-child{margin-bottom:0}
+.legal b{color:var(--ink);font-weight:700}
+.legal a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 </head>
@@ -33,26 +38,77 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.16;letter-spacing:-.035em;margin
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs><symbol id="swaapo-logo" viewBox="296 892 597 104"><defs><clipPath id="a"><path d="M566 198h179v130H566Zm0 0"/></clipPath><clipPath id="b"><path d="M744.574 327.918s-105.27-61.715-170.504-99.961a15.9 15.9 0 0 1-7.3-17.879 15.9 15.9 0 0 1 15.34-11.73h98.062a38.998 38.998 0 0 0-6.313 60.945zm0 0" clip-rule="evenodd"/></clipPath><clipPath id="e"><path d="M444 198h179v130H444Zm0 0"/></clipPath><clipPath id="f"><path d="m444.559 198.348 170.5 99.96a15.89 15.89 0 0 1 7.3 17.876 15.895 15.895 0 0 1-15.34 11.734h-98.062a38.998 38.998 0 0 0 6.316-60.945zm0 0" clip-rule="evenodd"/></clipPath><clipPath id="h"><path d="M366 896h98v71h-98Zm0 0"/></clipPath><clipPath id="i"><path d="M463.898 966.852s-57.21-33.543-92.66-54.325a8.635 8.635 0 0 1-3.968-9.718 8.64 8.64 0 0 1 8.335-6.375h53.293a21.21 21.21 0 0 0-9.753 15.73 21.2 21.2 0 0 0 6.324 17.39zm0 0" clip-rule="evenodd"/></clipPath><clipPath id="k"><path d="M300 896h98v71h-98Zm0 0"/></clipPath><clipPath id="l"><path d="m300.848 896.434 92.664 54.324a8.645 8.645 0 0 1 3.968 9.719 8.64 8.64 0 0 1-8.34 6.375h-53.288a21.194 21.194 0 0 0 3.43-33.122zm0 0" clip-rule="evenodd"/></clipPath><linearGradient id="d" x1=".343" x2="1.012" y1="0" y2="0" gradientTransform="rotate(17.737 -482.67 1534.524)scale(314.99047)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6396ef"/><stop offset=".063" stop-color="#6590ee"/><stop offset=".125" stop-color="#6789ed"/><stop offset=".188" stop-color="#6983ed"/><stop offset=".25" stop-color="#6b7cec"/><stop offset=".313" stop-color="#6d76ec"/><stop offset=".375" stop-color="#6f6feb"/><stop offset=".438" stop-color="#7169eb"/><stop offset=".5" stop-color="#7362ea"/><stop offset=".563" stop-color="#755cea"/><stop offset=".625" stop-color="#7755e9"/><stop offset=".688" stop-color="#794fe9"/><stop offset=".75" stop-color="#7b49e8"/><stop offset=".813" stop-color="#7d42e8"/><stop offset=".875" stop-color="#7e3ce7"/><stop offset=".938" stop-color="#8035e6"/><stop offset="1" stop-color="#8230e6"/></linearGradient><linearGradient id="g" x1="-.021" x2=".648" y1="0" y2="0" gradientTransform="rotate(17.737 -482.67 1534.524)scale(314.99047)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#53cbf3"/><stop offset=".086" stop-color="#55c6f3"/><stop offset=".148" stop-color="#57bff2"/><stop offset=".211" stop-color="#59b9f1"/><stop offset=".273" stop-color="#5ab2f1"/><stop offset=".336" stop-color="#5cacf0"/><stop offset=".398" stop-color="#5ea5f0"/><stop offset=".461" stop-color="#609fef"/><stop offset=".523" stop-color="#6298ef"/><stop offset=".586" stop-color="#6492ee"/><stop offset=".648" stop-color="#668bee"/><stop offset=".711" stop-color="#6885ed"/><stop offset=".773" stop-color="#6a7eed"/><stop offset=".836" stop-color="#6c78ec"/><stop offset=".898" stop-color="#6e72eb"/><stop offset=".961" stop-color="#706beb"/><stop offset="1" stop-color="#7167eb"/></linearGradient><linearGradient id="j" x1=".343" x2="1.012" y1="0" y2="0" gradientTransform="rotate(17.737 -2759.788 1418.135)scale(171.18715)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6396ef"/><stop offset=".063" stop-color="#6590ee"/><stop offset=".125" stop-color="#6789ed"/><stop offset=".188" stop-color="#6983ed"/><stop offset=".25" stop-color="#6b7cec"/><stop offset=".313" stop-color="#6d76ec"/><stop offset=".375" stop-color="#6f6feb"/><stop offset=".438" stop-color="#7169eb"/><stop offset=".5" stop-color="#7362ea"/><stop offset=".563" stop-color="#755cea"/><stop offset=".625" stop-color="#7755e9"/><stop offset=".688" stop-color="#794fe9"/><stop offset=".75" stop-color="#7b49e8"/><stop offset=".813" stop-color="#7d42e8"/><stop offset=".875" stop-color="#7e3ce7"/><stop offset=".938" stop-color="#8035e6"/><stop offset="1" stop-color="#8230e6"/></linearGradient><linearGradient id="m" x1="-.021" x2=".648" y1="0" y2="0" gradientTransform="rotate(17.737 -2759.788 1418.135)scale(171.18715)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#53cbf3"/><stop offset=".086" stop-color="#55c6f3"/><stop offset=".148" stop-color="#57bff2"/><stop offset=".211" stop-color="#59b9f1"/><stop offset=".273" stop-color="#5ab2f1"/><stop offset=".336" stop-color="#5cacf0"/><stop offset=".398" stop-color="#5ea5f0"/><stop offset=".461" stop-color="#609fef"/><stop offset=".523" stop-color="#6298ef"/><stop offset=".586" stop-color="#6492ee"/><stop offset=".648" stop-color="#668bee"/><stop offset=".711" stop-color="#6885ed"/><stop offset=".773" stop-color="#6a7eed"/><stop offset=".836" stop-color="#6c78ec"/><stop offset=".898" stop-color="#6e72eb"/><stop offset=".961" stop-color="#706beb"/><stop offset="1" stop-color="#7167eb"/></linearGradient></defs><g clip-path="url(#a)"><g clip-path="url(#b)"><path fill="url(#d)" d="m581.566 146.21-54.273 169.68 200.602 64.165 54.277-169.68Zm0 0"/></g></g><g clip-path="url(#e)"><g clip-path="url(#f)"><path fill="url(#g)" d="m461.234 146.21-54.273 169.68 200.602 64.165 54.273-169.68Zm0 0"/></g></g><g clip-path="url(#h)"><g clip-path="url(#i)"><path fill="url(#j)" d="m375.313 868.098-29.497 92.218 109.02 34.871 29.496-92.214Zm0 0"/></g></g><g clip-path="url(#k)"><g clip-path="url(#l)"><path fill="url(#m)" d="m309.914 868.098-29.496 92.218 109.02 34.871 29.496-92.214Zm0 0"/></g></g><path fill="#fff" d="M451.71 417.05c0-16.019-13.784-20.218-27.308-20.218-13.39 0-26.39 7.48-26.39 20.219 0 25.203 41.62 15.883 41.62 28.75 0 5.515-7.35 8.535-14.706 8.535-7.352 0-14.832-3.152-14.832-10.504h-13.395c0 15.492 14.051 22.977 28.098 22.977 14.18 0 28.36-7.485 28.36-21.008 0-25.735-41.622-15.36-41.622-29.016 0-4.726 6.828-7.746 13.39-7.746 6.829 0 13.391 1.84 13.391 8.012Zm29.278 48.442 12.996-45.293 11.422 45.293h13.39l17.595-67.48h-13.524l-10.894 47.394-11.817-47.394h-12.472l-11.95 47.656-10.894-47.656h-13.524l17.594 67.48Zm101.09 0h11.95v-25.597H583.39c-1.047 9.582-13.258 14.832-21.004 14.832-5.254 0-13.918-2.625-13.918-9.715 0-6.168 6.695-9.188 11.816-9.188h8.926c10.898 0 26.652-4.465 26.652-18.25 0-13.918-14.18-20.875-28.355-20.875-14.969 0-30.067 7.613-30.067 23.367h13.524c0-7.48 8.797-11.027 17.066-11.027 7.223 0 13.918 2.758 13.918 7.879 0 6.039-9.715 8.402-14.441 8.402h-6.696c-14.05 0-25.996 7.485-25.996 21.137 0 12.078 10.504 20.352 24.29 20.352 9.582 0 16.804-3.547 21.66-8.403Zm63.282 0h11.949v-25.597h-10.637c-1.05 9.582-13.258 14.832-21.004 14.832-5.254 0-13.918-2.625-13.918-9.715 0-6.168 6.695-9.188 11.816-9.188h8.926c10.899 0 26.653-4.465 26.653-18.25 0-13.918-14.18-20.875-28.356-20.875-14.969 0-30.066 7.613-30.066 23.367h13.523c0-7.48 8.797-11.027 17.067-11.027 7.218 0 13.917 2.758 13.917 7.879 0 6.039-9.714 8.402-14.44 8.402h-6.7c-14.047 0-25.992 7.485-25.992 21.137 0 12.078 10.5 20.352 24.285 20.352 9.586 0 16.804-3.547 21.664-8.403Zm51.597-68.792c-6.957 0-13.918 3.28-19.168 8.402l-1.312-7.09h-12.211v94.004h13.523v-33.61c4.856 5.117 11.55 8.403 19.168 8.403 18.25 0 28.883-15.493 28.883-29.016v-12.078c0-13.524-10.633-29.016-28.883-29.016m15.36 41.093c0 7.484-5.907 16.543-17.329 16.543-10.242 0-17.199-9.059-17.199-16.543v-12.867c0-7.485 6.957-15.887 17.2-15.887 11.421 0 17.327 9.191 17.327 16.676Zm53.171 28.751c18.25 0 28.883-15.227 28.883-28.75v-12.078c0-13.524-11.422-29.016-29.672-29.016h-4.855c-18.25 0-29.672 15.492-29.672 29.016v12.078c0 13.523 10.633 28.75 28.883 28.75Zm-21.793-40.828c0-10.504 8.535-16.676 18.512-16.676 9.32 0 18.64 5.516 18.64 16.676v12.078c0 10.894-9.32 16.543-18.64 16.543s-18.512-5.649-18.512-16.543ZM546.59 916.785c0-16.02-13.785-20.219-27.309-20.219-13.39 0-26.386 7.485-26.386 20.22 0 25.206 41.617 15.886 41.617 28.75 0 5.515-7.352 8.534-14.703 8.534-7.352 0-14.836-3.152-14.836-10.504h-13.391c0 15.493 14.047 22.977 28.094 22.977 14.18 0 28.36-7.484 28.36-21.008 0-25.73-41.622-15.36-41.622-29.012 0-4.726 6.828-7.746 13.395-7.746 6.824 0 13.39 1.836 13.39 8.008Zm29.277 48.445 12.996-45.296 11.422 45.296h13.395l17.59-67.484h-13.52l-10.898 47.399-11.817-47.399h-12.472l-11.946 47.66-10.898-47.66h-13.524l17.594 67.484Zm101.093 0h11.946v-25.6h-10.633c-1.05 9.582-13.261 14.836-21.007 14.836-5.25 0-13.918-2.625-13.918-9.715 0-6.172 6.699-9.191 11.816-9.191h8.93c10.894 0 26.648-4.465 26.648-18.25 0-13.914-14.176-20.875-28.355-20.875-14.969 0-30.067 7.617-30.067 23.37h13.524c0-7.484 8.797-11.027 17.066-11.027 7.223 0 13.918 2.754 13.918 7.875 0 6.04-9.715 8.403-14.441 8.403h-6.696c-14.05 0-25.996 7.484-25.996 21.14 0 12.078 10.504 20.348 24.29 20.348 9.581 0 16.804-3.547 21.663-8.402Zm63.278 0h11.95v-25.6H741.55c-1.047 9.582-13.258 14.836-21.004 14.836-5.25 0-13.918-2.625-13.918-9.715 0-6.172 6.695-9.191 11.816-9.191h8.93c10.895 0 26.648-4.465 26.648-18.25 0-13.914-14.175-20.875-28.355-20.875-14.969 0-30.066 7.617-30.066 23.37h13.523c0-7.484 8.797-11.027 17.066-11.027 7.223 0 13.918 2.754 13.918 7.875 0 6.04-9.714 8.403-14.441 8.403h-6.695c-14.051 0-25.996 7.484-25.996 21.14 0 12.078 10.503 20.348 24.289 20.348 9.582 0 16.804-3.547 21.66-8.402Zm51.598-68.796c-6.957 0-13.914 3.285-19.168 8.402l-1.313-7.09h-12.21v94.004h13.523v-33.61c4.86 5.122 11.555 8.403 19.168 8.403 18.25 0 28.883-15.492 28.883-29.016V925.45c0-13.523-10.633-29.015-28.883-29.015m15.36 41.093c0 7.485-5.907 16.543-17.329 16.543-10.242 0-17.199-9.058-17.199-16.543V924.66c0-7.48 6.957-15.883 17.2-15.883 11.421 0 17.327 9.188 17.327 16.672Zm53.171 28.753c18.25 0 28.883-15.23 28.883-28.754V925.45c0-13.523-11.418-29.015-29.668-29.015h-4.86c-18.25 0-29.671 15.492-29.671 29.015v12.078c0 13.524 10.636 28.754 28.883 28.754Zm-21.793-40.832c0-10.504 8.535-16.672 18.512-16.672 9.32 0 18.644 5.512 18.644 16.672v12.078c0 10.899-9.324 16.543-18.644 16.543s-18.512-5.644-18.512-16.543Zm0 0"/></symbol></defs></svg>
 <header><div class="wrap hbar"><a class="wordmark" href="/" aria-label="Swaapo"><svg class="brandmark" aria-hidden="true"><use href="#swaapo-logo"/></svg></a><a class="hcta" href="/how-a-swap-works.html">Home</a></div></header>
 <main class="wrap"><a class="back" href="/how-a-swap-works.html">← Back to how a swap works</a><h1>Terms of use</h1><article class="legal">
-      
-      <p class="h3">1. What Swaapo is</p>
-      <p>Swaapo is a place to swap things you own for things you need. It is a test version for invited people. Things can break, and data can be reset.</p>
-      <p class="h3">2. Who can use it</p>
-      <p>You must be 15 or older. If you are under 18, your guardian must know you use Swaapo and must be involved in every swap. Use only the email address that was approved for you.</p>
-      <p class="h3">3. No money</p>
-      <p>Swaapo is for exchange only. Do not sell, buy, rent or ask for money. Coins are a thank-you reward. They are not money, cannot be bought or sold, and can be reset or removed.</p>
-      <p class="h3">4. What you may list</p>
-      <p>List only things you own and are allowed to give away. Do not list illegal items, weapons, drugs, alcohol, tobacco, stolen goods, live animals, medicines, adult content, or anything unsafe or fake. Photos must be of your own item. We can remove any listing.</p>
-      <p class="h3">5. How to behave</p>
-      <p>Be honest and polite. No harassment, threats, spam, scams or fake accounts. Do not share other people's private details. You can block anyone and report any problem.</p>
-      <p class="h3">6. Meeting and swapping</p>
-      <p>Swaps happen between you and the other person. Swaapo does not check items or people, does not hold items, and is not a party to any swap. Meet in a public place, check the item before you swap, and take a friend if you can. Once swapped, it is final between you two.</p>
-      <p class="h3">7. Your content</p>
-      <p>You keep ownership of what you post. You allow Swaapo to show it to other beta users so the service works. You promise you have the right to post it.</p>
-      <p class="h3">8. Removing accounts</p>
-      <p>We can remove listings or accounts that break these terms or put people at risk. You can delete your own account at any time from Profile.</p>
-      <p class="h3">9. No guarantee</p>
-      <p>The beta is provided as it is, with no promise that it will always work or be free of errors. To the extent the law allows, Swaapo is not responsible for losses from swaps, meetings or items exchanged between users.</p>
-      <p class="h3">10. Changes and contact</p>
-      <p>We may change these terms. We will show you the new version and ask again if the change is important. Contact: <a href="mailto:info@swaapo.com">info@swaapo.com</a>.</p>
-      <p class="muted" style="font-size:12px">Version draft-1. Indian law is intended to apply; the exact legal wording is still to be confirmed.</p></article></main>
+      <p class="muted">Last updated: 20 December 2026</p>
+      <p>These terms are an agreement between you and Swaapo for your use of the Swaapo website and app (the “Service”). By joining the waitlist or using the Service you agree to them. They are an electronic record under the Information Technology Act, 2000 and need no physical or digital signature. If you do not agree, please do not use the Service.</p>
+
+    <p class="h3">1. What Swaapo is</p>
+    <p>Swaapo is a platform that helps people find each other to swap items they own. Swaps are agreements directly between users. Swaapo is not a party to any swap, does not own, inspect or hold any item, and acts as an intermediary under Section 79 of the Information Technology Act, 2000.</p>
+
+    <p class="h3">2. Who can use Swaapo</p>
+    <ul>
+      <li>You must be at least 18 years old and able to enter a binding contract under the Indian Contract Act, 1872.</li>
+      <li>You may hold only one account, and the details you give must be true and up to date.</li>
+      <li>You are responsible for everything done through your account. Keep your login safe and tell us at once if you think someone else has used it.</li>
+    </ul>
+
+    <p class="h3">3. No money, ever</p>
+    <p>Swaapo is for swapping, not selling. Users must not ask for or offer money, payment, gift cards, cryptocurrency or any other form of payment for an item, inside or outside the app. Using Swaapo is free. If we ever introduce paid features, we will tell you clearly first, and you will not be charged without your agreement.</p>
+
+    <p class="h3">4. Listing and swapping items</p>
+    <ul>
+      <li>You may list only items you own and have the right to give away.</li>
+      <li>Describe each item honestly, including its condition and any faults, and use your own photos.</li>
+      <li>Once both users agree to a swap, you are expected to complete it as agreed.</li>
+      <li>Check an item when you meet, before you complete the swap. Once a swap is done, it is final between the two users.</li>
+    </ul>
+
+    <p class="h3">5. Items you must not list</p>
+    <p>You must not list or swap anything that is illegal in India or unsafe, including:</p>
+    <ul>
+      <li>Weapons, ammunition, explosives, fireworks and their parts.</li>
+      <li>Drugs, narcotics, medicines, alcohol, tobacco and vaping products.</li>
+      <li>Stolen, counterfeit or pirated goods, or anything that infringes someone else’s rights.</li>
+      <li>Live animals, and wildlife products protected by law.</li>
+      <li>Recalled, hazardous or unsafe products, including expired food, cosmetics or child safety items.</li>
+      <li>Government IDs, documents, SIM cards, bank cards or personal data.</li>
+      <li>Adult or obscene material, or anything that promotes hatred or violence.</li>
+    </ul>
+    <p>We may remove any listing that breaks these rules without notice.</p>
+
+    <p class="h3">6. Meeting safely</p>
+    <p>Meet in a public, well-lit place, bring someone along if you can, and tell a friend where you are going. Never share bank details, OTPs or passwords. Report anyone who behaves unsafely or asks for money. Swaapo does not run background checks on users and cannot guarantee anyone’s identity or behaviour.</p>
+
+    <p class="h3">7. Your content</p>
+    <p>You keep ownership of the photos, descriptions and messages you post. You give Swaapo a non-exclusive, royalty-free licence to host, show and share that content only to run and promote the Service. You confirm you have the right to post it and that it does not break any law or anyone’s rights.</p>
+
+    <p class="h3">8. Conduct</p>
+    <p>You must not harass, threaten, deceive or impersonate anyone; post false or misleading listings; spam; scrape or copy the Service; try to break its security; or use it for any unlawful purpose. You must not host, display or share content prohibited under Rule 3(1)(b) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.</p>
+
+    <p class="h3">9. Suspension and closing your account</p>
+    <p>You can delete your account at any time from the app or by writing to us. We may suspend or close an account that breaks these terms or puts other users at risk, and where possible we will tell you why. Closing an account does not cancel obligations from swaps already agreed.</p>
+
+    <p class="h3">10. No guarantees on items</p>
+    <p>Items are swapped as they are. Swaapo makes no promise about the quality, safety, legality or description of any item, or that a user will complete a swap. Any claim about an item is between the users who swapped it.</p>
+
+    <p class="h3">11. Limitation of liability</p>
+    <p>To the extent Indian law allows, Swaapo is not liable for any indirect or consequential loss, or for loss arising from a swap, an item, or another user’s conduct. Because the Service is free, our total liability to you for any claim is limited to ₹1,000. Nothing in these terms limits liability that cannot be limited by law, including your rights under the Consumer Protection Act, 2019.</p>
+
+    <p class="h3">12. Indemnity</p>
+    <p>You agree to compensate Swaapo for any claim, loss or cost (including reasonable legal fees) caused by your breach of these terms, your listings, or your swaps.</p>
+
+    <p class="h3">13. Complaints and Grievance Officer</p>
+    <p>In line with the Consumer Protection (E-Commerce) Rules, 2020 and the IT Rules, 2021, you can raise any complaint with our Grievance Officer at <a href="mailto:info@swaapo.com">info@swaapo.com</a>. We acknowledge complaints within 48 hours and resolve them within one month. Requests to remove unlawful content are handled within the time limits those rules set.</p>
+
+    <p class="h3">14. Disputes between users</p>
+    <p>Disputes about a swap are between the users involved. We may help by sharing information or acting on reports, but we are not obliged to settle the dispute.</p>
+
+    <p class="h3">15. Changes to these terms</p>
+    <p>We may update these terms. If a change is material, we will tell you in the app or by email before it takes effect. Continuing to use Swaapo after that means you accept the updated terms.</p>
+
+    <p class="h3">16. Governing law and jurisdiction</p>
+    <p>These terms are governed by the laws of India. Subject to your rights as a consumer, the courts at Thrissur, Kerala have exclusive jurisdiction over any dispute arising from them.</p>
+
+    <p class="h3">17. Contact</p>
+    <p>Questions about these terms? Write to <a href="mailto:info@swaapo.com">info@swaapo.com</a>.</p>
+    </article></main>
 </body></html>
