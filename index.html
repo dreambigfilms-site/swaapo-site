@@ -927,16 +927,6 @@ h2.title.sm{font-size:clamp(1.8rem,3vw,2.4rem)}
               <p class="fine">We use these details only to tell you when Swaapo opens near you. We will never sell or share them. Read our <a href="#privacy">privacy policy</a> and <a href="#terms">terms</a>.</p>
             </form>
           </div>
-          <div class="j-step" data-step="2">
-            <span class="eyebrow">Optional · 30 seconds</span>
-            <h2 class="title sm">Help us plan your city's launch.</h2>
-            <form id="moreForm">
-              <div class="field"><label for="q-give">What would you like to exchange?</label><input id="q-give" type="text" placeholder="An old camera, school books..."></div>
-              <div class="field"><label for="q-get">What are you looking for?</label><input id="q-get" type="text" placeholder="A guitar, a study table..."></div>
-              <div class="field"><span class="flabel">Which categories interest you?</span><div class="pills"><label class="pill"><input type="checkbox" name="cats" value="Books"><span>Books</span></label><label class="pill"><input type="checkbox" name="cats" value="Music"><span>Music</span></label><label class="pill"><input type="checkbox" name="cats" value="Cameras"><span>Cameras</span></label><label class="pill"><input type="checkbox" name="cats" value="Electronics"><span>Electronics</span></label><label class="pill"><input type="checkbox" name="cats" value="Clothes"><span>Clothes</span></label><label class="pill"><input type="checkbox" name="cats" value="Home"><span>Home</span></label><label class="pill"><input type="checkbox" name="cats" value="Plants"><span>Plants</span></label><label class="pill"><input type="checkbox" name="cats" value="Sports"><span>Sports</span></label><label class="pill"><input type="checkbox" name="cats" value="Furniture"><span>Furniture</span></label><label class="pill"><input type="checkbox" name="cats" value="Toys and games"><span>Toys and games</span></label></div></div>
-              <div class="j-btns"><button class="btn btn-grad" type="submit">Save answers</button><button class="btn btn-line" type="button" id="skipMore">Skip</button></div>
-            </form>
-          </div>
           <div class="j-step done" data-step="3">
             <span class="done-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.9 1.2 5.3 3 1.4-1.8 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
             <h2 class="title sm">You're in!</h2>
@@ -1289,7 +1279,7 @@ h2.title.sm{font-size:clamp(1.8rem,3vw,2.4rem)}
         .then(function(res){
           btn.disabled=false;btn.textContent=lab;
           if(res==='invalid'){throw new Error('invalid')}
-          if(res==='created'){go(2);return}
+          if(res==='created'){go(3);return}
           if(note){note.textContent='You are already on the list.';note.style.display='block'}
         })
         .catch(function(){
@@ -1318,8 +1308,6 @@ h2.title.sm{font-size:clamp(1.8rem,3vw,2.4rem)}
       document.getElementById(id).addEventListener('input',function(){this.closest('.field').classList.remove('bad')});
     });
     ccSel.addEventListener('change',function(){num.placeholder=ccSel.value==='IN'?'98765 43210':'Mobile number'});
-    document.getElementById('moreForm').addEventListener('submit',function(e){e.preventDefault();go(3)});
-    document.getElementById('skipMore').addEventListener('click',function(){go(3)});
     var invite='I just joined Swaapo early access. Swap things you no longer use for things you want, with people nearby. No money needed. https://swaapo.com';
     document.getElementById('waShare').href='https://wa.me/?text='+encodeURIComponent(invite);
     var cp=document.getElementById('copyLink');
