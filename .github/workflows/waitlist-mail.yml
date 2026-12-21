@@ -50,6 +50,8 @@ jobs:
                   msg["From"] = '"Swaapo" <info@swaapo.com>'
                   msg["To"] = row["email"]
                   msg["Subject"] = row["subject"]
+                  msg["Reply-To"] = '"Swaapo" <info@swaapo.com>'
+                  msg["List-Unsubscribe"] = "<mailto:info@swaapo.com?subject=unsubscribe>"
                   msg.set_content(row["body_text"])
                   msg.add_alternative(row["body_html"], subtype="html")
                   s = smtplib.SMTP_SSL("smtpout.secureserver.net", 465, timeout=30, context=ssl.create_default_context())
