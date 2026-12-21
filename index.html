@@ -1484,31 +1484,21 @@ html.rv-ready .step:not(.in) .n::before{transform:scale(0)}
   (function(){
     var root=document.documentElement;
     try{
-      var inView=function(el){var r=el.getBoundingClientRect();return r.top<window.innerHeight*0.94&&r.bottom>-40};
-      var sweep=function(){
-        for(var i=0;i<els.length;i++){
-          var el=els[i];
-          if(el.classList.contains('in'))continue;
-          if(!inView(el))continue;
-          var sibs=el.parentElement?Array.prototype.slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('rv')}):[];
-          var idx=sibs.indexOf(el);
-          if(idx>-1&&el.classList.contains('rv')){el.style.transitionDelay=(Math.min(idx,5)*70)+'ms'}
-          el.classList.add('in');
-        }
+      var show=function(el){
+        if(el.classList.contains('in'))return;
+        var sibs=el.parentElement?Array.prototype.slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('rv')}):[];
+        var idx=sibs.indexOf(el);
+        if(idx>-1&&el.classList.contains('rv')){el.style.transitionDelay=(Math.min(idx,5)*70)+'ms'}
+        el.classList.add('in');
       };
-      var queued=false;
-      var left=function(){var n=0;for(var i=0;i<els.length;i++){if(!els[i].classList.contains('in'))n++}return n};
-      var run=function(){
-        queued=false;sweep();
-        if(left()===0){window.removeEventListener('scroll',onMove);window.removeEventListener('resize',onMove)}
-      };
-      var onMove=function(){if(!queued){queued=true;requestAnimationFrame(run)}};
       root.classList.add('rv-ready');
-      run();
-      window.addEventListener('scroll',onMove,{passive:true});
-      window.addEventListener('resize',onMove);
-      window.addEventListener('load',function(){setTimeout(onMove,120)});
-      setTimeout(onMove,400);
+      if(!('IntersectionObserver' in window)){throw new Error('no intersection observer')}
+      var io=new IntersectionObserver(function(entries){
+        for(var i=0;i<entries.length;i++){
+          if(entries[i].isIntersecting){show(entries[i].target);io.unobserve(entries[i].target)}
+        }
+      },{rootMargin:'40px 0px 6% 0px',threshold:0});
+      for(var i=0;i<els.length;i++){io.observe(els[i])}
     }catch(err){
       root.classList.remove('rv-ready');
       els.forEach(function(el){el.classList.add('in')});
