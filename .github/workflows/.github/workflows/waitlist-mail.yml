@@ -1,0 +1,64 @@
+name: waitlist welcome mail
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: waitlist-mail
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: send pending welcome mails
+        env:
+          MAIL_TOKEN: ${{ secrets.WAITLIST_MAIL_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, smtplib, ssl, urllib.request
+          from email.message import EmailMessage
+
+          SUPA = "https://sojejhnbayfwvuxxhdwt.supabase.co"
+          KEY = "sb_publishable_306uxHCDJXmxIT4_XeF9Ew_USCg9ONX"
+          TOK = os.environ.get("MAIL_TOKEN", "")
+          if not TOK:
+              raise SystemExit("WAITLIST_MAIL_TOKEN secret is not set")
+
+          def rpc(fn, payload):
+              req = urllib.request.Request(
+                  SUPA + "/rest/v1/rpc/" + fn,
+                  data=json.dumps(payload).encode(),
+                  headers={"apikey": KEY, "authorization": "Bearer " + KEY, "content-type": "application/json"},
+              )
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  body = r.read().decode().strip()
+              return json.loads(body) if body else None
+
+          rows = rpc("mailer_pull", {"p_token": TOK}) or []
+          print("pending:", len(rows))
+          for row in rows:
+              rid = row["rid"]
+              try:
+                  msg = EmailMessage()
+                  msg["From"] = '"Swaapo" <info@swaapo.com>'
+                  msg["To"] = row["email"]
+                  msg["Subject"] = row["subject"]
+                  msg.set_content(row["body_text"])
+                  msg.add_alternative(row["body_html"], subtype="html")
+                  s = smtplib.SMTP_SSL("smtpout.secureserver.net", 465, timeout=30, context=ssl.create_default_context())
+                  s.login(row["smtp_user"], row["smtp_pass"])
+                  s.send_message(msg)
+                  s.quit()
+                  rpc("mailer_mark", {"p_token": TOK, "p_id": rid, "p_ok": True, "p_detail": "sent over mailbox smtp"})
+                  print("sent", rid)
+              except Exception as e:
+                  print("failed", rid, repr(e)[:200])
+                  rpc("mailer_mark", {"p_token": TOK, "p_id": rid, "p_ok": False, "p_detail": repr(e)[:300]})
+          PY
