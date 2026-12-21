@@ -1246,7 +1246,7 @@ html.rv-ready .step:not(.in) .n::before{transform:scale(0)}
           <button type="submit" class="btn btn-grad">Join the waitlist</button>
           <p class="fine">We use these only to tell you when Swaapo opens and to give you early access. We will not sell or share them. Read our <a href="https://swaapo.com/privacy.html">privacy policy</a> and <a href="https://swaapo.com/terms.html">terms</a>.</p>
         </form>
-        <div class="success">
+        <div class="success" role="status" aria-live="polite">
           <div class="tick">✓</div>
           <h3 id="wlOkTitle">You are on the list.</h3>
           <p id="wlOkNote">We will message you when Swaapo opens to more people everywhere, and a welcome mail is on its way.</p>
@@ -1549,6 +1549,7 @@ html.rv-ready .step:not(.in) .n::before{transform:scale(0)}
         go.disabled=false; go.textContent='Join the waitlist';
         var m=document.getElementById('wlNetErr');
         if(!m){ m=document.createElement('p'); m.id='wlNetErr'; m.className='err'; m.style.display='block'; go.parentNode.insertBefore(m, go.nextSibling) }
+        m.setAttribute('role','alert');
         m.textContent='That did not go through. Please try again.';
       });
   }
