@@ -508,7 +508,7 @@ h2.title .grad{white-space:nowrap}
 .faq .a{padding:0 44px 24px 0;color:var(--muted);font-size:.95rem;line-height:1.66;max-width:66ch}
 
 /* waitlist */
-.wait-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(32px,5vw,72px);align-items:start}
+.wait-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:start}
 .wait-copy p{margin-top:20px;color:var(--muted);max-width:42ch}
 .form-card{position:relative;background:var(--white);border-radius:22px;padding:clamp(22px,2.8vw,32px);box-shadow:0 40px 100px -60px rgba(10,11,20,.6)}
 .form-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;background:var(--grad);
@@ -521,9 +521,9 @@ h2.title .grad{white-space:nowrap}
 .field-phone{display:flex;align-items:center;border-radius:11px;border:1px solid var(--line);background:#FBFCFE;transition:border-color .2s,box-shadow .2s}
 .field-phone:focus-within{border-color:rgba(99,150,239,.7);background:#fff;box-shadow:0 0 0 3px rgba(99,150,239,.12)}
 .field-phone span{padding:0 4px 0 14px;font-family:"Mono";font-size:13px;color:var(--muted)}
-.field-phone input{border:0;background:transparent;flex:1;padding:13px 14px 13px 6px;color:var(--ink);font-family:"Jakarta";font-size:15px}
+.field-phone input{border:0;background:transparent;flex:1;min-width:0;padding:13px 14px 13px 6px;color:var(--ink);font-family:"Jakarta";font-size:15px}
 .field-phone input:focus{outline:none;box-shadow:none}
-.field-phone select{-webkit-appearance:none;appearance:none;border:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#8A94AE 50%),linear-gradient(135deg,#8A94AE 50%,transparent 50%);background-position:calc(100% - 8px) 50%,calc(100% - 4px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;font-family:"Mono";font-size:13px;color:var(--muted);padding:0 18px 0 12px;flex:0 0 44%;max-width:44%;align-self:stretch;cursor:pointer;text-overflow:ellipsis}
+.field-phone select{-webkit-appearance:none;appearance:none;border:0;min-width:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#8A94AE 50%),linear-gradient(135deg,#8A94AE 50%,transparent 50%);background-position:calc(100% - 8px) 50%,calc(100% - 4px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;font-family:"Mono";font-size:13px;color:var(--muted);padding:0 18px 0 12px;flex:0 0 44%;max-width:44%;align-self:stretch;cursor:pointer;text-overflow:ellipsis}
 .field-phone select:focus{outline:none;color:var(--ink)}
 .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 18px;font-size:12.5px;color:var(--muted);line-height:1.5;cursor:pointer}
 .check input{margin-top:2px;width:16px;height:16px;accent-color:var(--brand);flex:none}
@@ -645,7 +645,7 @@ html.rv-ready .step:not(.in) .n::before{transform:scale(0)}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
   .how-wrap{grid-template-columns:1fr}
   .phone-wrap{order:-1;margin-bottom:8px}
-  .wait-grid{grid-template-columns:1fr}
+  .wait-grid{grid-template-columns:minmax(0,1fr)}
   .mani-line:nth-child(2){text-align:left}
 }
 @media (max-width:560px){
