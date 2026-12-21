@@ -2,7 +2,7 @@
 
 Swaapo is a swap app built in Kerala, India. People list things they have stopped using and trade them item for item. No money changes hands in a swap and there is no fee.
 
-Swaapo is opening soon, everywhere. The waitlist on the website is how people get in: leave your name, mobile number and email and you get a message when it opens to more people. The app itself is built, with listing, matching, chat after a match and rating after a swap, and it is not open to the public yet. Phone and Google sign-in are not live yet either.
+Swaapo is opening soon, everywhere. The waitlist on the website is how people get in: leave your name, mobile number, email address and city and you get a message when it opens to more people. The app itself is built, with listing, matching, chat after a match and rating after a swap, and it is not open to the public yet. Phone and Google sign-in are not live yet either.
 
 - [Swaapo](https://swaapo.com/): what it is, how a swap works, and the waitlist.
 - [How a swap works](https://swaapo.com/how-a-swap-works.html): the steps, what happens when nothing matches, and what is working today.
