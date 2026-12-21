@@ -1,13 +1,13 @@
 # Swaapo
 
-> Swaapo is a swap app from Kerala, India. People put up things they have stopped using and trade them item for item, with no money in between. It is invite-only for now, starting with college campuses in Kerala.
+> Swaapo is a swap app from Kerala, India. People put up things they have stopped using and trade them item for item, with no money in between. It is opening soon, everywhere.
 
 ## What Swaapo is
 
 - Swaapo is a barter marketplace: you give something you no longer use and get something you want from another person.
 - No money changes hands. A swap is item for item.
-- It runs in Kerala, India, starting with colleges.
-- It is invite-only for now. The waitlist on the website is how people get in.
+- It is built in Kerala, India, and opens everywhere.
+- It is opening soon. The waitlist on the website is how people get early access.
 
 ## How a swap works
 
@@ -38,4 +38,4 @@ Swapping costs nothing. There is no money in a swap, and no fee is charged to sw
 
 - Swaapo is not a shop, a resale marketplace, or a payment app. It is for trading items without money.
 - Swaapo is not affiliated with any other swap or resale service.
-- It is invite-only; there is no public sign-up beyond the waitlist.
+- It is opening soon, everywhere; the waitlist on the website is how people get early access.
