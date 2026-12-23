@@ -20,6 +20,11 @@ jobs:
       - name: send pending welcome mails
         env:
           MAIL_TOKEN: ${{ secrets.WAITLIST_MAIL_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          # Send route: "resend" (default) or "smtp" for the info@swaapo.com mailbox.
+          # To go back to the mailbox route, set the repository variable
+          # WAITLIST_MAIL_ROUTE to smtp. No code change needed either way.
+          MAIL_ROUTE: ${{ vars.WAITLIST_MAIL_ROUTE }}
         run: |
           python3 - <<'PY'
           import json, os, smtplib, ssl, urllib.request
@@ -28,8 +33,14 @@ jobs:
           SUPA = "https://sojejhnbayfwvuxxhdwt.supabase.co"
           KEY = "sb_publishable_306uxHCDJXmxIT4_XeF9Ew_USCg9ONX"
           TOK = os.environ.get("MAIL_TOKEN", "")
+          ROUTE = (os.environ.get("MAIL_ROUTE") or "resend").strip().lower()
+          RESEND_KEY = os.environ.get("RESEND_API_KEY", "")
+          FROM = '"Swaapo" <info@swaapo.com>'
+          UNSUB = "<mailto:info@swaapo.com?subject=unsubscribe>"
           if not TOK:
               raise SystemExit("WAITLIST_MAIL_TOKEN secret is not set")
+          if ROUTE == "resend" and not RESEND_KEY:
+              raise SystemExit("RESEND_API_KEY secret is not set; set repository variable WAITLIST_MAIL_ROUTE=smtp to use the mailbox route")
 
           def rpc(fn, payload):
               req = urllib.request.Request(
@@ -41,25 +52,52 @@ jobs:
                   body = r.read().decode().strip()
               return json.loads(body) if body else None
 
+          def send_resend(row):
+              payload = {
+                  "from": FROM,
+                  "to": [row["email"]],
+                  "subject": row["subject"],
+                  "text": row["body_text"],
+                  "html": row["body_html"],
+                  "reply_to": FROM,
+                  "headers": {"List-Unsubscribe": UNSUB},
+              }
+              req = urllib.request.Request(
+                  "https://api.resend.com/emails",
+                  data=json.dumps(payload).encode(),
+                  headers={"authorization": "Bearer " + RESEND_KEY, "content-type": "application/json"},
+              )
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  resp = json.loads(r.read().decode())
+              return resp.get("id", "")
+
+          def send_mailbox(row):
+              msg = EmailMessage()
+              msg["From"] = FROM
+              msg["To"] = row["email"]
+              msg["Subject"] = row["subject"]
+              msg["Reply-To"] = FROM
+              msg["List-Unsubscribe"] = UNSUB
+              msg.set_content(row["body_text"])
+              msg.add_alternative(row["body_html"], subtype="html")
+              s = smtplib.SMTP_SSL("smtpout.secureserver.net", 465, timeout=30, context=ssl.create_default_context())
+              s.login(row["smtp_user"], row["smtp_pass"])
+              s.send_message(msg)
+              s.quit()
+              return ""
+
           rows = rpc("mailer_pull", {"p_token": TOK}) or []
-          print("pending:", len(rows))
+          print("pending:", len(rows), "route:", ROUTE)
           for row in rows:
               rid = row["rid"]
               try:
-                  msg = EmailMessage()
-                  msg["From"] = '"Swaapo" <info@swaapo.com>'
-                  msg["To"] = row["email"]
-                  msg["Subject"] = row["subject"]
-                  msg["Reply-To"] = '"Swaapo" <info@swaapo.com>'
-                  msg["List-Unsubscribe"] = "<mailto:info@swaapo.com?subject=unsubscribe>"
-                  msg.set_content(row["body_text"])
-                  msg.add_alternative(row["body_html"], subtype="html")
-                  s = smtplib.SMTP_SSL("smtpout.secureserver.net", 465, timeout=30, context=ssl.create_default_context())
-                  s.login(row["smtp_user"], row["smtp_pass"])
-                  s.send_message(msg)
-                  s.quit()
-                  rpc("mailer_mark", {"p_token": TOK, "p_id": rid, "p_ok": True, "p_detail": "sent over mailbox smtp"})
-                  print("sent", rid)
+                  if ROUTE == "smtp":
+                      send_mailbox(row)
+                      detail = "sent over mailbox smtp"
+                  else:
+                      detail = "sent over resend " + send_resend(row)
+                  rpc("mailer_mark", {"p_token": TOK, "p_id": rid, "p_ok": True, "p_detail": detail})
+                  print("sent", rid, detail)
               except Exception as e:
                   print("failed", rid, repr(e)[:200])
                   rpc("mailer_mark", {"p_token": TOK, "p_id": rid, "p_ok": False, "p_detail": repr(e)[:300]})
